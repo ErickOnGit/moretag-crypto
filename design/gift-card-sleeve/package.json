@@ -1,0 +1,13 @@
+{
+  "name": "moretag-gift-card-sleeve",
+  "private": true,
+  "description": "Print artwork for the moreTag gift card holder (UPrinting 4 x 6 in flat, folds to 4 x 3 in).",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "qrcode": "1.5.4"
+  }
+}
