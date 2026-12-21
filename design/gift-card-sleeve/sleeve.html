@@ -100,12 +100,12 @@ h1,h2,p,ul{margin:0;padding:0}
 .hint svg{width:0.11in;height:0.19in;flex-shrink:0}
 .illus{width:1.25in;height:1.4in;flex-shrink:0}
 
-/* Inside, bottom: the card sits here, held by the die-cut slits. Opening the holder reveals an orange liner
-   of small tone-on-tone marks, and every flavor of card stands out on it. data-liner="peach" is a quieter version. */
-.ibottom{background:var(--orange)}
-.ibottom .liner{position:absolute;inset:0;width:4.25in;height:3.125in;fill:#ff8150}
-.ibottom[data-liner="peach"]{background:var(--peach-light)}
-.ibottom[data-liner="peach"] .liner{fill:#ffd8bb}
+/* Inside, bottom: the card sits here, held by the die-cut slits, on a soft peach liner of small tone-on-tone
+   marks. data-liner="orange" is a bolder version in brand orange. */
+.ibottom{background:var(--peach-light)}
+.ibottom .liner{position:absolute;inset:0;width:4.25in;height:3.125in;fill:#ffd8bb}
+.ibottom[data-liner="orange"]{background:var(--orange)}
+.ibottom[data-liner="orange"] .liner{fill:#ff8150}
 
 /* ---------- proof sheet (screen only, never in the print files) ---------- */
 body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-serif}
@@ -215,7 +215,7 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
       </svg>
     </div>
   </section>
-  <section class="panel bottom ibottom fold-top" data-liner="orange">
+  <section class="panel bottom ibottom fold-top" data-liner="peach">
     <svg class="liner" viewBox="0 0 425 312.5" aria-hidden="true"></svg>
   </section>
 </div>
@@ -246,7 +246,7 @@ document.querySelectorAll('.liner').forEach(svg => {
   }
   svg.innerHTML = marks.join('');
 });
-// ?liner=peach previews the quieter card panel.
+// ?liner=orange previews the bolder card panel.
 const liner = new URLSearchParams(location.search).get('liner');
 if (liner) document.querySelector('.ibottom').dataset.liner = liner;
 
