@@ -4,9 +4,9 @@ One sleeve for all three cards, for the UPrinting gift card holder (4 × 6 in fl
 
 The card does the onboarding: its NFC tag and QR code are how a new owner gets started. The sleeve just points them to it.
 
-- **Front:** the MORETAG wordmark, "Say hello with a tap." and the moreTag mark with its tap waves spreading off the edge.
+- **Front:** the MORETAG wordmark, "Say hello with a tap. Your moreTag is inside." and the moreTag mark with its tap waves spreading off the edge.
 - **Back:** a flavor label with three boxes: Orange Cream Soda, Espresso, Strawberry. Mark one with an X while packing.
-- **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR code on your tag with your camera instead." There are tips for where to hold an iPhone and an Android phone, and a small drawing of a phone tapping the card.
+- **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a drawing of a phone lying flat on the card, seen from above, as it looks during a tap.
 - **Inside, bottom:** a plain peach panel for the card to sit on, so all three flavors stand out.
 
 ![Proof](out/moretag-sleeve-proof.png)
