@@ -7,7 +7,7 @@ The card does the onboarding: its NFC tag and QR code are how a new owner gets s
 - **Front:** the MORETAG wordmark, "Say hello with a tap. Your moreTag is inside." and the moreTag mark with its tap waves spreading off the edge.
 - **Back:** a flavor label with three boxes: Orange Cream Soda, Espresso, Strawberry. Mark one with an X while packing.
 - **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a drawing of a phone lying flat on the card, seen from above, as it looks during a tap.
-- **Inside, bottom:** a plain peach panel for the card to sit on, so all three flavors stand out.
+- **Inside, bottom:** where the card sits. Opening the holder reveals a brand-orange liner patterned with small, tone-on-tone moreTag marks. Cream, espresso and pink cards all stand out on it, and the pattern doesn't care where the slits are cut. For a quieter version, change `data-liner="orange"` to `data-liner="peach"` on that panel in `sleeve.html` and rebuild.
 
 ![Proof](out/moretag-sleeve-proof.png)
 
@@ -40,4 +40,4 @@ UPrinting's site can't be reached from where this was built, so check these agai
 
 **Stock:** choose matte or uncoated so the X marks don't smear. A fine permanent marker works on either.
 
-**Color:** the files are RGB. Bright orange can come out a little duller in CMYK printing, so a printed proof is worth it if you're ordering many.
+**Color:** the files are RGB. Bright orange can come out a little duller in CMYK printing, and the inside card panel is now solid orange, so a printed proof is worth it if you're ordering many.
