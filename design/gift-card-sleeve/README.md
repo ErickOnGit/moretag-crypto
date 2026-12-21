@@ -1,24 +1,23 @@
 # moreTag gift card sleeve
 
-One sleeve for all three cards, for the UPrinting gift card holder (4 × 6 in flat, folds to 4 × 3 in).
+One sleeve for all three cards, for the UPrinting gift card holder (4 × 6 in flat, folds to 4 × 3 in). It uses the light Orange Cream Soda colours: cream, brand orange and espresso ink.
 
-- **Front:** the moreTag mark in the "ink" style from the business cards (white and orange on espresso), with "Say hello with a tap."
-- **Back:** a light flavor label with three boxes: Orange Cream Soda, Espresso, Strawberry. Mark one with an X while packing.
-- **Inside, top:** three setup steps and a QR code to get the app.
-- **Inside, bottom:** a plain panel for the card to sit on.
+The card does the onboarding: its NFC tag and QR code are how a new owner gets started. The sleeve just points them to it.
+
+- **Front:** the MORETAG wordmark, "Say hello with a tap." and the moreTag mark with its tap waves spreading off the edge.
+- **Back:** a flavor label with three boxes: Orange Cream Soda, Espresso, Strawberry. Mark one with an X while packing.
+- **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR code on your tag with your camera instead." There are tips for where to hold an iPhone and an Android phone, and a small drawing of a phone tapping the card.
+- **Inside, bottom:** a plain peach panel for the card to sit on, so all three flavors stand out.
 
 ![Proof](out/moretag-sleeve-proof.png)
 
-## Build the final files
-
-The QR code should open a link you own, such as `https://your-domain.com/get`. That page then sends people on to the App Store, Google Play or the web app. You can change where it sends people after the sleeves are printed.
+## Build
 
 ```sh
-npm install
-node build.js https://your-domain.com/get
+node build.js
 ```
 
-If you run it without a link, the code is a sample and the files say **Sample code: set your link** under it. The build checks that the printed code reads back as your link and stops if it doesn't.
+It needs Playwright with Chromium, and internet access for Montserrat and Inter from Google Fonts. It stops if a font fails to load.
 
 Output in `out/`:
 
@@ -26,7 +25,9 @@ Output in `out/`:
 | --- | --- |
 | `moretag-sleeve-print.pdf` | Upload this. Page 1 is the outside, page 2 the inside. 4.25 × 6.25 in, 0.125 in bleed on every side. |
 | `moretag-sleeve-outside.png`, `moretag-sleeve-inside.png` | The same at 300 dpi, if the uploader wants images or its file check flags the PDF's fonts. |
-| `moretag-sleeve-proof.png` | Preview with trim, fold and safe lines. Not for print. |
+| `moretag-sleeve-proof.png` | Preview with trim, fold and safe lines, and an Orange Cream Soda card in place. Not for print. |
+
+`assets/card-orange-cream-soda.webp` is only used in the proof.
 
 ## Before you order
 

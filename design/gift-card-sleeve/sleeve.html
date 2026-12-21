@@ -5,23 +5,25 @@
 <title>moreTag gift card sleeve</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /*
   UPrinting gift card holder: 4 x 6 in flat, folds to 4 x 3 in.
   Every sheet here is 4.25 x 6.25 in: 0.125 in bleed on all four sides.
   The fold runs across the middle, 3.125 in from the top of the sheet.
   Text stays 0.1875 in inside the trim and 0.1875 in away from the fold.
+  Colours follow the Orange Cream Soda card.
 */
 :root{
-  --espresso:#1c1a19;
-  --paper:#f3efea;
-  --panel:#fbf9f6;
+  --cream:#ffefde;        /* the Orange Cream Soda card's ground */
+  --cream-light:#fff8f1;
+  --white:#fffdfa;
   --ink:#22170f;
   --soft:#6d5b4d;
-  --line:#e2d9cf;
   --orange:#ff6b35;
-  --orange-text:#b8430f;   /* the brand orange, darkened so small type stays readable on paper */
+  --peach:#ffb492;        /* the card's outer rings: brand orange on cream */
+  --orange-text:#b8430f;
+  --peach-light:#ffe8d4;  /* the card panel: a touch deeper than the card, so every flavor stands out */  /* brand orange darkened so small type stays readable */
   --bleed:0.125in;
   --safe:0.1875in;
   --edge:calc(var(--bleed) + var(--safe));
@@ -30,13 +32,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,p,ol{margin:0;padding:0}
+h1,h2,p,ul{margin:0;padding:0}
 
 .sheet{width:4.25in;height:6.25in;position:relative;overflow:hidden;break-after:page}
 .sheet:last-child{break-after:auto}
-/* Each sheet's ground matches its panels, so no hairline shows where two panels meet at the fold. */
-[data-sheet="outside"]{background:var(--espresso)}
-[data-sheet="inside"]{background:var(--paper)}
+[data-sheet="outside"]{background:var(--cream)}
+[data-sheet="inside"]{background:var(--cream-light)}
 .panel{position:absolute;left:0;width:4.25in;height:3.125in;overflow:hidden}
 .panel.top{top:0}
 .panel.bottom{top:3.125in}
@@ -47,67 +48,57 @@ h1,h2,p,ol{margin:0;padding:0}
 /* The back is printed upside down on the flat sheet, so it reads upright when the closed holder is turned over. */
 .upside-down{transform:rotate(180deg)}
 
-.dark{background:var(--espresso);color:var(--paper);--mark-ink:#ffffff}
-.light{background:var(--paper);color:var(--ink);--mark-ink:var(--ink)}
+/* Ring art, drawn in hundredths of an inch across the whole panel (bleed included). */
+.rings{position:absolute;inset:0;width:4.25in;height:3.125in;pointer-events:none}
 
-/* Faint rings, the same background motif as the app screens. */
-.rings{position:absolute;inset:0;pointer-events:none}
-.rings i{position:absolute;border-radius:50%;border:0.75pt solid rgba(118,76,52,.12)}
-.dark .rings i{border-color:rgba(255,255,255,.07)}
+.mark{display:block;--mark-ink:var(--ink)}
 
-.mark{display:block}
-.lockup{display:flex;align-items:center;gap:0.06in}
-.lockup .mark{height:0.24in;width:auto}
-.lockup span{font-family:Montserrat,Inter,sans-serif;font-weight:700;font-size:11pt;letter-spacing:-0.01em}
+/* The wordmark as printed on the cards: MORE light and orange, TAG bold and dark, then the mark. */
+.wordmark{display:flex;align-items:center;font-family:Montserrat,Inter,sans-serif;font-size:10pt;letter-spacing:.13em;line-height:1}
+.wordmark .more{font-weight:400;color:var(--orange)}
+.wordmark .tag{font-weight:700;color:var(--ink)}
+.wordmark .mark{height:1.25em;width:auto;margin-left:.2em}
 
-.eyebrow{font-weight:700;font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow{font-weight:700;font-size:6.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-text)}
 
 /* Front cover */
-.front .live{display:flex}
-.front .copy{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.front .eyebrow{color:var(--orange);margin-bottom:0.07in}
-.front h1{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:21pt;line-height:1.04;letter-spacing:-0.015em;color:#ffffff}
-.front .rule{width:0.3in;height:2.5pt;border-radius:2pt;background:var(--orange);margin:0.12in 0 0.1in}
-.front p{font-size:8.5pt;font-weight:500;color:#cfc5bb}
-.front .big{height:2.2in;width:auto;align-self:center;margin-right:0.04in;flex-shrink:0}
+.front .live{display:flex;flex-direction:column;justify-content:space-between}
+.front .eyebrow{margin-bottom:0.07in}
+.front h1{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:19pt;line-height:1.05;letter-spacing:-0.015em}
+.front .rule{width:0.3in;height:2.5pt;border-radius:2pt;background:var(--orange);margin:0.11in 0 0.09in}
+.front p{font-size:8.5pt;font-weight:500;color:var(--soft)}
+.front .big{position:absolute;height:1.15in;width:auto;left:2.3in;top:calc(1.5in - 0.575in)}
 
 /* Back cover */
 .back .live{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2in}
-.label{width:2.55in;padding:0.16in 0.2in 0.17in;border-radius:0.12in;background:var(--paper);color:var(--ink);position:relative}
+.label{width:2.55in;padding:0.16in 0.2in 0.17in;border-radius:0.12in;background:var(--white);position:relative;box-shadow:0 0 0 0.75pt rgba(255,107,53,.35)}
 .label::after{content:"";position:absolute;inset:0.05in;border:0.75pt dashed rgba(34,23,15,.28);border-radius:0.085in;pointer-events:none}
-.label .eyebrow{color:var(--orange-text);margin-bottom:0.1in}
-.label ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.085in}
+.label .eyebrow{margin-bottom:0.1in}
+.label ul{list-style:none;display:flex;flex-direction:column;gap:0.085in}
 .label li{display:flex;align-items:center;gap:0.1in;font-size:9.5pt;font-weight:600}
 .box{width:0.2in;height:0.2in;border:1.1pt solid var(--ink);border-radius:0.03in;background:#ffffff;flex-shrink:0}
 .dot{width:0.16in;height:0.16in;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 0.6pt rgba(34,23,15,.25)}
-.dot.soda{background:linear-gradient(180deg,var(--orange) 0 52%,#fde7d3 52% 100%)}
-.dot.espresso{background:radial-gradient(circle at 50% 50%,#2a1d16 0 55%,#a8764f 56% 70%,#2a1d16 71%)}
+.dot.soda{background:linear-gradient(180deg,var(--orange) 0 52%,var(--cream) 52% 100%)}
+.dot.espresso{background:#2d110a}
 .dot.strawberry{background:#f6c3d0}
-.back .lockup{color:var(--paper);opacity:.92}
-.back .lockup .mark{height:0.2in}
-.back .lockup span{font-size:9.5pt}
 
-/* Inside, top: the inside of the front cover */
-.itop{background:var(--panel)}
-.itop .live{display:flex;gap:0.22in;align-items:center}
-.qr-col{display:flex;flex-direction:column;align-items:center;gap:0.07in;flex-shrink:0}
-.qr-tile{width:1.24in;height:1.24in;padding:0.09in;border-radius:0.1in;background:#ffffff;border:0.75pt solid var(--line);position:relative}
-.qr-tile svg{display:block;width:100%;height:100%}
-.qr-cap{font-size:6.5pt;font-weight:600;color:var(--soft);text-align:center}
-.sample{white-space:nowrap;background:#d92d20;color:#fff;font-size:5.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0.02in 0.06in;border-radius:0.05in}
-.steps{flex:1;min-width:0}
-.steps h2{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:12pt;letter-spacing:-0.01em;margin-bottom:0.11in}
-.steps ol{list-style:none;display:flex;flex-direction:column;gap:0.09in}
-.steps li{display:flex;gap:0.08in;align-items:flex-start}
-.steps .n{width:0.19in;height:0.19in;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;font-size:7.5pt;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:0.005in}
-.steps b{display:block;font-size:8.5pt;font-weight:700;margin-bottom:0.015in}
-.steps span{display:block;font-size:7.5pt;line-height:1.3;color:var(--soft)}
+/* Inside, top: the inside of the front cover, right above the card */
+.itop .live{display:flex;gap:0.16in;align-items:center}
+.itop .text{flex:1;min-width:0;display:flex;flex-direction:column;gap:0.17in}
+.itop h2{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:16pt;line-height:1.1;letter-spacing:-0.015em;margin:0.07in 0 0.09in}
+.itop .lead{font-size:9pt;line-height:1.35;color:var(--soft)}
+.itop .lead b{color:var(--ink);font-weight:600}
+.hints{display:flex;flex-direction:column;gap:0.05in}
+.hint{display:flex;align-items:center;gap:0.07in;font-size:7pt;line-height:1.2;color:var(--soft)}
+.hint b{color:var(--ink);font-weight:700}
+.hint svg{width:0.11in;height:0.19in;flex-shrink:0}
+.illus{width:1.25in;height:1.4in;flex-shrink:0}
 
-/* Inside, bottom: the card sits here, held by the die-cut slits */
-.ibottom{background:var(--paper)}
+/* Inside, bottom: the card sits here, held by the die-cut slits, with rings spreading out from behind it */
+.ibottom{background:var(--peach-light)}
 
 /* ---------- proof sheet (screen only, never in the print files) ---------- */
-body.proof{background:#e7e1da;padding:0.35in;font-family:Inter,system-ui,sans-serif}
+body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-serif}
 .proof-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0.25in;color:var(--ink)}
 .proof-head h1{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:20pt}
 .proof-head p{font-size:9pt;color:var(--soft);max-width:4.6in;text-align:right}
@@ -121,13 +112,13 @@ body.proof{background:#e7e1da;padding:0.35in;font-family:Inter,system-ui,sans-se
 .guides .safe{position:absolute;left:var(--edge);right:var(--edge);border:1px dotted #e0399a}
 .guides .safe.a{top:var(--edge);bottom:calc(3.125in + var(--safe))}
 .guides .safe.b{top:calc(3.125in + var(--safe));bottom:var(--edge)}
-.crop{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 10px 24px rgba(34,23,15,.18),0 1px 2px rgba(34,23,15,.2)}
+.crop{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 10px 24px rgba(34,23,15,.16),0 1px 2px rgba(34,23,15,.18)}
 .crop.closed{width:4in;height:3in}
 .crop.open{width:4in;height:6in}
 .crop > .panel{left:-0.125in;top:0}
 .crop.open > .sheet{position:absolute;left:-0.125in;top:-0.125in}
-.crop.open::after{content:"";position:absolute;left:0;right:0;top:3in;height:0.18in;background:linear-gradient(180deg,rgba(34,23,15,.10),rgba(34,23,15,0));pointer-events:none}
-.card-ghost{position:absolute;left:0.3125in;top:3.4375in;width:3.375in;height:2.125in;border-radius:0.125in;border:1.5px dashed rgba(34,23,15,.45);display:flex;align-items:center;justify-content:center;font-size:8pt;font-weight:600;color:var(--soft);background:rgba(255,255,255,.35)}
+.crop.open::after{content:"";position:absolute;left:0;right:0;top:3in;height:0.18in;background:linear-gradient(180deg,rgba(34,23,15,.08),rgba(34,23,15,0));pointer-events:none}
+.card-in{position:absolute;left:0.3125in;top:3.4375in;width:3.375in;height:2.125in;border-radius:0.125in;box-shadow:0 2px 6px rgba(34,23,15,.18),0 0 0 0.5px rgba(34,23,15,.12);background:center/cover no-repeat}
 .legend{display:flex;gap:0.25in;font-size:7.5pt;color:var(--soft);margin-top:0.05in}
 .legend i{display:inline-block;width:0.3in;height:0;vertical-align:middle;margin-right:0.06in}
 </style>
@@ -141,13 +132,16 @@ body.proof{background:#e7e1da;padding:0.35in;font-family:Inter,system-ui,sans-se
       <path fill="#FF6B35" d="M282.99,397.31l-0.37-0.36c-5.97-5.72-7.21-14.92-2.69-21.84c46.07-70.48,45.91-167.5-0.37-237.86c-4.54-6.9-3.31-16.1,2.66-21.82l0.79-0.76c7.76-7.44,20.38-5.92,26.18,3.14c4.42,6.91,8.9,14.46,11.73,19.85c41.91,79.86,37.94,180.8-11.82,256.7C303.23,403.29,290.69,404.69,282.99,397.31z"/>
       <path fill="#FF6B35" d="M282.77,256.01c0,31.8-8.58,62.23-24.56,88.63c-5.67,9.37-18.54,11.14-26.45,3.57l-0.01-0.01c-5.77-5.52-6.93-14.31-2.78-21.14c12.85-21.16,19.7-45.56,19.7-71.05c0-25.5-6.85-49.93-19.68-71.1c-4.14-6.82-2.98-15.6,2.78-21.12l0,0c7.91-7.58,20.79-5.81,26.46,3.56C274.21,193.77,282.77,224.21,282.77,256.01z"/>
     </symbol>
+    <!-- A phone seen from the back, with a dot where its tap reader sits. -->
+    <symbol id="phone" viewBox="0 0 17 30">
+      <rect x="1" y="1" width="15" height="28" rx="3.2" fill="#ffffff" stroke="#22170f" stroke-width="1.3"/>
+    </symbol>
   </defs>
 </svg>
 
 <!-- OUTSIDE: back cover on top (upside down), front cover below the fold -->
 <div class="sheet" data-sheet="outside">
-  <section class="panel top dark back upside-down fold-top">
-    <div class="rings"><i style="left:-0.55in;top:1.6in;width:1.9in;height:1.9in"></i><i style="left:3.35in;top:0.25in;width:0.9in;height:0.9in"></i></div>
+  <section class="panel top back upside-down fold-top">
     <div class="live">
       <div class="label">
         <div class="eyebrow">The flavor inside</div>
@@ -157,51 +151,71 @@ body.proof{background:#e7e1da;padding:0.35in;font-family:Inter,system-ui,sans-se
           <li><span class="box"></span><span class="dot strawberry"></span>Strawberry</li>
         </ul>
       </div>
-      <div class="lockup"><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg><span>moreTag</span></div>
+      <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>
     </div>
   </section>
-  <section class="panel bottom dark front fold-top">
-    <div class="rings"><i style="left:2.15in;top:-0.9in;width:3.1in;height:3.1in"></i><i style="left:2.65in;top:-0.4in;width:2.1in;height:2.1in"></i><i style="left:-0.35in;top:2.35in;width:0.9in;height:0.9in"></i></div>
+  <section class="panel bottom front fold-top">
+    <!-- The mark's tap waves keep spreading out past the right edge. -->
+    <svg class="rings" data-waves="231.5 150" viewBox="0 0 425 312.5"></svg>
+    <svg class="mark big" viewBox="0 0 190 296" aria-hidden="true"><use href="#mt-mark" width="190" height="296"/></svg>
     <div class="live">
-      <div class="copy">
-        <div class="lockup"><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg><span>moreTag</span></div>
-        <div>
-          <div class="eyebrow">A little gift for you</div>
-          <h1>Say hello<br>with a tap.</h1>
-          <div class="rule"></div>
-          <p>Your moreTag card is inside.</p>
-        </div>
+      <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>
+      <div>
+        <div class="eyebrow">A little gift for you</div>
+        <h1>Say hello<br>with a tap.</h1>
+        <div class="rule"></div>
+        <p>Your moreTag is inside.</p>
       </div>
-      <svg class="mark big" viewBox="0 0 190 296" aria-hidden="true"><use href="#mt-mark" width="190" height="296"/></svg>
     </div>
   </section>
 </div>
 
 <!-- INSIDE (as seen when the holder is opened): inside of the front cover on top, card panel below the fold -->
 <div class="sheet" data-sheet="inside">
-  <section class="panel top light itop fold-bottom">
-    <div class="rings"><i style="left:-0.5in;top:-0.55in;width:1.5in;height:1.5in"></i><i style="left:3.45in;top:2.05in;width:1.3in;height:1.3in"></i></div>
+  <section class="panel top itop fold-bottom">
     <div class="live">
-      <div class="qr-col">
-        <div class="qr-tile">{{QR_SVG}}</div>
-        <div class="qr-cap">Scan to get the app</div>{{SAMPLE}}
+      <div class="text">
+        <div>
+          <div class="eyebrow">Start here</div>
+          <h2>Tap your tag<br>with your phone.</h2>
+          <p class="lead"><b>No tap?</b> Scan the QR code on your tag with your camera instead.</p>
+        </div>
+        <div class="hints">
+          <div class="hint"><svg viewBox="0 0 17 30" aria-hidden="true"><use href="#phone"/><circle cx="8.5" cy="6" r="2.6" fill="#ff6b35"/></svg><span><b>iPhone:</b> hold the top edge to it</span></div>
+          <div class="hint"><svg viewBox="0 0 17 30" aria-hidden="true"><use href="#phone"/><circle cx="8.5" cy="13" r="2.6" fill="#ff6b35"/></svg><span><b>Android:</b> hold the middle of the back to it</span></div>
+        </div>
       </div>
-      <div class="steps">
-        <h2>Let’s get you set up</h2>
-        <ol>
-          <li><span class="n">1</span><div><b>Get the app</b><span>Scan the code, or search “moreTag” on the App Store or Google Play.</span></div></li>
-          <li><span class="n">2</span><div><b>Make it yours</b><span>Open moreTag and hold your phone to the card to set it up.</span></div></li>
-          <li><span class="n">3</span><div><b>Share with a tap</b><span>Friends hold their phone to your card to see what you’ve chosen to share.</span></div></li>
-        </ol>
-      </div>
+      <!-- A phone tapping a card. -->
+      <svg class="illus" viewBox="4 0 125 140" aria-hidden="true">
+        <rect x="5" y="74" width="104" height="62" rx="7" fill="#ffefde" stroke="#22170f" stroke-width="1.6"/>
+        <rect x="14" y="102" width="27" height="4" rx="2" fill="#ff6b35"/>
+        <rect x="68" y="85" width="31" height="31" rx="4" fill="#ffffff" stroke="#ff6b35" stroke-width="1.4"/>
+        <rect x="72" y="89" width="7" height="7" rx="1.6" fill="#22170f"/><rect x="88" y="89" width="7" height="7" rx="1.6" fill="#22170f"/><rect x="72" y="105" width="7" height="7" rx="1.6" fill="#22170f"/>
+        <g fill="none" stroke="#ff6b35" stroke-width="3" stroke-linecap="round">
+          <path d="M96.6 72.8 A30 30 0 0 1 112.9 92.2"/><path d="M101.7 61.9 A42 42 0 0 1 124.6 89.1"/>
+        </g>
+        <g transform="translate(84 98) rotate(155)">
+          <rect x="-21" y="0" width="42" height="72" rx="8" fill="#ffffff" stroke="#22170f" stroke-width="1.8"/>
+          <circle cx="-10" cy="9" r="3.4" fill="none" stroke="#22170f" stroke-width="1.4"/>
+        </g>
+      </svg>
     </div>
   </section>
-  <section class="panel bottom light ibottom fold-top">
-    <div class="rings"><i style="left:-0.7in;top:0.35in;width:1.6in;height:1.6in"></i><i style="left:3.2in;top:1.2in;width:1.7in;height:1.7in"></i><i style="left:1.7in;top:-0.5in;width:0.8in;height:0.8in"></i></div>
+  <section class="panel bottom ibottom fold-top">
   </section>
 </div>
 
 <script>
+// Tap waves: arcs around the same centre as the mark's own waves, fading as they spread.
+document.querySelectorAll('[data-waves]').forEach(svg => {
+  const [cx, cy] = svg.dataset.waves.split(' ').map(Number);
+  const waves = [[94, 7, '#ffb492'], [122, 5.5, '#ffc6a6'], [150, 4.5, '#ffd6bd'], [178, 3.5, '#ffe2cf']];
+  const a = 44 * Math.PI / 180;
+  svg.innerHTML = waves.map(([r, w, c]) =>
+    `<path d="M${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)} A${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`
+  ).join('');
+});
+
 // ?mode=print (default): both sheets, one per page. ?mode=outside / ?mode=inside: one sheet. ?mode=proof: annotated preview.
 (function(){
   const mode = new URLSearchParams(location.search).get('mode') || 'print';
@@ -223,11 +237,13 @@ body.proof{background:#e7e1da;padding:0.35in;font-family:Inter,system-ui,sans-se
     item(closed(outside.querySelector('.front')), 'Front, closed', 'What the recipient sees first.'),
     item(closed(outside.querySelector('.back')), 'Back, closed', 'Turned over. X one box with a fine permanent marker.')
   );
-  const open = el('div', 'crop open'); open.append(inside.cloneNode(true), el('div', 'card-ghost', 'The card sits here (3.375 × 2.125 in)'));
+  const open = el('div', 'crop open');
+  const card = el('div', 'card-in'); card.style.backgroundImage = 'url({{CARD_IMG}})';
+  open.append(inside.cloneNode(true), card);
   const row2 = el('div', 'proof-row');
   const legend = el('div', 'legend', '<span><i style="border-top:1px solid #00a3ff"></i>Trim</span><span><i style="border-top:1px dashed #00a3ff"></i>Fold</span><span><i style="border-top:1px dotted #e0399a"></i>Safe area</span><span>Outside the trim line is bleed</span>');
   row2.append(
-    item(open, 'Opened', 'The inside of the front cover, and the panel that holds the card.'),
+    item(open, 'Opened, with an Orange Cream Soda card', 'The card is where they start: tap it, or scan its code.'),
     item(withGuides(outside), 'Print file, outside', 'The back is upside down on purpose.'),
     item(withGuides(inside), 'Print file, inside', 'Top half backs the front cover.')
   );
