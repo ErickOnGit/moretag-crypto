@@ -38,6 +38,9 @@ h1,h2,p,ul{margin:0;padding:0}
 .sheet:last-child{break-after:auto}
 [data-sheet="outside"]{background:var(--cream)}
 [data-sheet="inside"]{background:var(--cream-light)}
+/* Each panel carries its own ground too, so a panel shown on its own (as in the proof) keeps its colour. */
+.front,.back{background:var(--cream)}
+.itop{background:var(--cream-light)}
 .panel{position:absolute;left:0;width:4.25in;height:3.125in;overflow:hidden}
 .panel.top{top:0}
 .panel.bottom{top:3.125in}
