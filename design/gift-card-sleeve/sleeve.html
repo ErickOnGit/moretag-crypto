@@ -75,11 +75,11 @@ h1,h2,p,ul{margin:0;padding:0}
 /* Back cover */
 /* The slits cut through the back cover near its top-right and bottom-left corners, and the card's corners poke through
    them, so the label is kept narrow and a little low. build.js checks the clearance. */
-.back .live{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2in;padding-top:0.36in}
-.label{width:2.3in;padding:0.16in 0.2in 0.17in;border-radius:0.12in;background:var(--white);position:relative;box-shadow:0 0 0 0.75pt #ffc1a3}  /* solid colours only in the artwork: no transparency for the printer to flatten */
+.back .live{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.14in;padding-top:0.31in}
+.label{width:2.2in;padding:0.14in 0.18in 0.15in;border-radius:0.12in;background:var(--white);position:relative;box-shadow:0 0 0 0.75pt #ffc1a3}  /* solid colours only in the artwork: no transparency for the printer to flatten */
 .label::after{content:"";position:absolute;inset:0.05in;border:0.75pt dashed #c1bdb8;border-radius:0.085in;pointer-events:none}
-.label .eyebrow{margin-bottom:0.1in}
-.label ul{list-style:none;display:flex;flex-direction:column;gap:0.085in}
+.label .eyebrow{margin-bottom:0.09in}
+.label ul{list-style:none;display:flex;flex-direction:column;gap:0.075in}
 .label li{display:flex;align-items:center;gap:0.1in;font-size:9.5pt;font-weight:600}
 .box{width:0.2in;height:0.2in;border:1.1pt solid var(--ink);border-radius:0.03in;background:#ffffff;flex-shrink:0}
 .dot{width:0.16in;height:0.16in;border-radius:50%;flex-shrink:0;position:relative;overflow:hidden}
@@ -90,6 +90,9 @@ h1,h2,p,ul{margin:0;padding:0}
 .dot.soda::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:var(--orange)}
 .dot.espresso{background:#2d110a}
 .dot.strawberry{background:#f6c3d0}
+/* A spare row, so the holders still work when a new flavor comes out: X the box and write the name on the line. */
+.dot.other{background:#ffffff}
+.write{flex:1;align-self:flex-end;border-bottom:0.75pt solid var(--ink);margin-left:-0.03in}
 
 /* Inside, top: the inside of the front cover, right above the card */
 .itop .live{display:flex;gap:0.2in;align-items:center}
@@ -181,6 +184,7 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
           <li><span class="box"></span><span class="dot soda"></span>Orange Cream Soda</li>
           <li><span class="box"></span><span class="dot espresso"></span>Espresso</li>
           <li><span class="box"></span><span class="dot strawberry"></span>Strawberry</li>
+          <li><span class="box"></span><span class="dot other"></span>Other<span class="write"></span></li>
         </ul>
       </div>
       <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>

@@ -5,7 +5,7 @@ One sleeve for all three cards, for the UPrinting gift card holder (4 × 6 in fl
 The card does the onboarding: its NFC tag and QR code are how a new owner gets started. The sleeve just points them to it.
 
 - **Front:** the MORETAG wordmark, "Say hello with a tap. Your moreTag is inside." and the moreTag mark with its tap waves spreading off the edge.
-- **Back:** a flavor label with three boxes: Orange Cream Soda, Espresso, Strawberry. Mark one with an X while packing. The label sits clear of the two card slits, which cut through the back near its top-right and bottom-left corners.
+- **Back:** a flavor label with four boxes: Orange Cream Soda, Espresso, Strawberry, and Other with a line to write on, so the same holders still work when a new flavor comes out. Mark one with an X while packing. The label sits clear of the two card slits, which cut through the back near its top-right and bottom-left corners.
 - **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a flat drawing in a peach tile: a moreTag card seen from above, drawn like the real one (wordmark, QR code with the orange centre and rings), and a phone below it bringing its top edge to the code, with tap waves in between. The drawn code is made up, so it doesn't scan.
 - **Inside, bottom:** where the card sits, on a soft peach liner patterned with small, tone-on-tone moreTag marks. The pattern doesn't care where the slits cut through it. For a bolder brand-orange version, change `data-liner="peach"` to `data-liner="orange"` on that panel in `sleeve.html` and rebuild.
 
@@ -44,7 +44,7 @@ Both follow UPrinting's gift card holder template and their file requirements:
 2. The flavor label on the back clears the slits.
 3. The bright orange holds up. It is at the edge of what CMYK can print, so it will look a touch less vivid than on screen.
 
-**Stock:** choose matte or uncoated so the X marks don't smear. A fine permanent marker works on either.
+**Stock:** choose matte or uncoated so the X marks and handwritten flavor names don't smear. A fine permanent marker works on either.
 
 ## Build
 
