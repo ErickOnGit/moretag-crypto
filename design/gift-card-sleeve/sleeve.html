@@ -51,9 +51,6 @@ h1,h2,p,ul{margin:0;padding:0}
 /* The front cover is printed upside down on the flat sheet: UPrinting's template puts its top edge at the fold. */
 .upside-down{transform:rotate(180deg)}
 
-/* Ring art, drawn in hundredths of an inch across the whole panel (bleed included). */
-.rings{position:absolute;inset:0;width:4.25in;height:3.125in;pointer-events:none}
-
 .mark{display:block;--mark-ink:var(--ink)}
 
 /* The wordmark as printed on the cards: MORE light and orange, TAG bold and dark, then the mark. */
@@ -70,7 +67,7 @@ h1,h2,p,ul{margin:0;padding:0}
 .front h1{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:19pt;line-height:1.05;letter-spacing:-0.015em}
 .front .rule{width:0.3in;height:2.5pt;border-radius:2pt;background:var(--orange);margin:0.11in 0 0.09in}
 .front p{font-size:8.5pt;font-weight:500;color:var(--soft)}
-.front .big{position:absolute;height:1.15in;width:auto;left:2.3in;top:calc(1.5in - 0.575in)}
+.front .big{position:absolute;height:1.68in;width:auto;left:2.53in;top:calc(1.5in - 0.84in)}
 
 /* Back cover */
 /* The slits cut through the back cover near its top-right and bottom-left corners, and the card's corners poke through
@@ -164,8 +161,6 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
      back cover below the fold, upright. The card slits cut through the back cover (mirrored top right and bottom left). -->
 <div class="sheet" data-sheet="outside">
   <section class="panel top front upside-down fold-top">
-    <!-- The mark's tap waves keep spreading out past the right edge. -->
-    <svg class="rings" data-waves="231.5 150" viewBox="0 0 425 312.5"></svg>
     <svg class="mark big" viewBox="0 0 190 296" aria-hidden="true"><use href="#mt-mark" width="190" height="296"/></svg>
     <div class="live">
       <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>
@@ -228,16 +223,6 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
 </div>
 
 <script>
-// Tap waves: arcs around the same centre as the mark's own waves, fading as they spread.
-document.querySelectorAll('[data-waves]').forEach(svg => {
-  const [cx, cy] = svg.dataset.waves.split(' ').map(Number);
-  const waves = [[94, 7, '#ffb492'], [122, 5.5, '#ffc6a6'], [150, 4.5, '#ffd6bd'], [178, 3.5, '#ffe2cf']];
-  const a = 44 * Math.PI / 180;
-  svg.innerHTML = waves.map(([r, w, c]) =>
-    `<path d="M${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)} A${r} ${r} 0 0 1 ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`
-  ).join('');
-});
-
 // The card panel's liner: small marks in a tilted half-drop grid, 0.36 in apart. Each mark is drawn on its own
 // (not as an SVG pattern) so it stays sharp vector art in the PDF.
 document.querySelectorAll('.liner').forEach(svg => {
