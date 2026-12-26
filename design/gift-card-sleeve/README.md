@@ -6,7 +6,7 @@ The card does the onboarding: its NFC tag and QR code are how a new owner gets s
 
 - **Front:** the MORETAG wordmark, "Connect with a tap. Play. Talk. Share." and a large moreTag mark on its own at the right.
 - **Back:** a flavor label with four boxes: Orange Cream Soda, Espresso, Strawberry, and a blank line to write on, so the same holders still work when a new flavor comes out. Mark one with an X while packing. The label sits clear of the two card slits, which cut through the back near its top-right and bottom-left corners.
-- **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a flat drawing in a peach tile: a moreTag card seen from above, drawn like the real one (wordmark, QR code with the orange centre and rings), and a phone below it bringing its top edge to the code, with tap waves in between. The drawn code is made up, so it doesn't scan.
+- **Inside, top:** "Tap your tag with your phone." "Can’t tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a flat drawing in a peach tile: a moreTag card seen from above, drawn like the real one (wordmark, QR code with the orange centre and rings), and a phone below it bringing its top edge to the code, with tap waves in between. The drawn code is made up, so it doesn't scan.
 - **Inside, bottom:** where the card sits, on a soft peach liner patterned with small, tone-on-tone moreTag marks. The pattern doesn't care where the slits cut through it. For a bolder brand-orange version, change `data-liner="peach"` to `data-liner="orange"` on that panel in `sleeve.html` and rebuild.
 
 ![Proof](out/moretag-sleeve-proof.png)
