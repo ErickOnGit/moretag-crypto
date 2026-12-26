@@ -5,7 +5,7 @@ One sleeve for all three cards, for the UPrinting gift card holder (4 × 6 in fl
 The card does the onboarding: its NFC tag and QR code are how a new owner gets started. The sleeve just points them to it.
 
 - **Front:** the MORETAG wordmark, "Say hello with a tap. Your moreTag is inside." and the moreTag mark with its tap waves spreading off the edge.
-- **Back:** a flavor label with four boxes: Orange Cream Soda, Espresso, Strawberry, and Other with a line to write on, so the same holders still work when a new flavor comes out. Mark one with an X while packing. The label sits clear of the two card slits, which cut through the back near its top-right and bottom-left corners.
+- **Back:** a flavor label with four boxes: Orange Cream Soda, Espresso, Strawberry, and a blank line to write on, so the same holders still work when a new flavor comes out. Mark one with an X while packing. The label sits clear of the two card slits, which cut through the back near its top-right and bottom-left corners.
 - **Inside, top:** "Tap your tag with your phone." "No tap? Scan the QR with your phone instead." There are tips for where to hold an iPhone and an Android phone, and a flat drawing in a peach tile: a moreTag card seen from above, drawn like the real one (wordmark, QR code with the orange centre and rings), and a phone below it bringing its top edge to the code, with tap waves in between. The drawn code is made up, so it doesn't scan.
 - **Inside, bottom:** where the card sits, on a soft peach liner patterned with small, tone-on-tone moreTag marks. The pattern doesn't care where the slits cut through it. For a bolder brand-orange version, change `data-liner="peach"` to `data-liner="orange"` on that panel in `sleeve.html` and rebuild.
 
@@ -57,7 +57,7 @@ It needs:
 - Internet access for Montserrat and Inter from Google Fonts. The build stops if a font fails to load.
 - Ghostscript and the pypdf Python package, for `prepress.py`. On Ubuntu: `apt-get install ghostscript` and `pip install pypdf`.
 
-Chromium draws the artwork as an RGB PDF (`out/sleeve.rgb.pdf`, not kept in git). `prepress.py` then splits it into the two upload files: CMYK, text outlined, brand colours set by hand, and checked for page size, RGB, fonts, images and transparency.
+Chromium draws the artwork as an RGB PDF at 8 times size (`out/sleeve.rgb.pdf`, not kept in git), because it rounds shapes to 1/96 in, which at actual size squashes the flavor dots and clips the logo. `prepress.py` then scales it down and splits it into the two upload files: CMYK, text outlined, brand colours set by hand, and checked for page size, RGB, fonts, images and transparency.
 
 Output in `out/`:
 

@@ -9,9 +9,10 @@ Reads out/sleeve.rgb.pdf (page 1 outside, page 2 inside) and writes:
 Each is one 4.25 x 6.25 in page (0.125 in bleed on every side), in CMYK, with all text turned into outlines,
 so the printer needs no fonts and does no colour conversion of its own.
 
-Ghostscript converts the colours through its default profiles. Then the brand colours that matter most are
-replaced with hand-picked CMYK builds (see BUILDS). The dark text colours lean on black ink, so small type
-stays sharp even if the press is slightly out of register.
+build.js draws the artwork larger than life (see ZOOM there), so Ghostscript first scales it down to size. It also
+converts the colours through its default profiles. Then the brand colours that matter most are replaced with
+hand-picked CMYK builds (see BUILDS). The dark text colours lean on black ink, so small type stays sharp even if
+the press is slightly out of register.
 
 Needs Ghostscript (gs) and pypdf.
 """
@@ -128,9 +129,10 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for page, name in PAGES.items():
             raw, mapped, final = (os.path.join(tmp, f'{page}-{s}.pdf') for s in ('raw', 'mapped', 'final'))
-            # 1. CMYK, text as outlines, streams left uncompressed so the colours can be edited.
+            # 1. Actual size, CMYK, text as outlines, streams left uncompressed so the colours can be edited.
             gs('-sDEVICE=pdfwrite', '-sColorConversionStrategy=CMYK', '-dProcessColorModel=/DeviceCMYK',
-               '-dNoOutputFonts', '-dAutoRotatePages=/None', '-dCompressPages=false', f'-dFirstPage={page}', f'-dLastPage={page}',
+               '-dNoOutputFonts', '-dAutoRotatePages=/None', '-dCompressPages=false', '-dDEVICEWIDTHPOINTS=306', '-dDEVICEHEIGHTPOINTS=450',
+               '-dFIXEDMEDIA', '-dPDFFitPage', f'-dFirstPage={page}', f'-dLastPage={page}',
                f'-sOutputFile={raw}', SRC)
             # 2. Brand colours to their hand-picked builds.
             w = PdfWriter(clone_from=raw)

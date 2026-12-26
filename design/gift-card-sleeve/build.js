@@ -17,6 +17,11 @@ const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 
 const OUT = path.join(__dirname, 'out');
+
+// Chromium rounds the edges of boxes and SVGs to whole CSS pixels (1/96 in), even in a PDF. At actual size that is
+// enough to squash the small flavor dots and clip the tip of the logo. So the artwork is laid out ZOOM times larger,
+// where the same rounding is invisible, and prepress.py scales the PDF back down to 4.25 x 6.25 in.
+const ZOOM = 8;
 fs.mkdirSync(OUT, { recursive: true });
 
 async function main() {
@@ -28,9 +33,10 @@ async function main() {
   const fileUrl = 'file://' + built;
 
   const browser = await chromium.launch();
-  const open = async (mode, scale) => {
-    const page = await browser.newPage({ viewport: { width: 408, height: 600 }, deviceScaleFactor: scale });
+  const open = async (mode, { zoom = ZOOM, scale = 1, width = 408, height = 600 } = {}) => {
+    const page = await browser.newPage({ viewport: { width: width * zoom, height: height * zoom }, deviceScaleFactor: scale });
     await page.goto(fileUrl + '?mode=' + mode);
+    await page.addStyleTag({ content: `html{zoom:${zoom}} @page{size:${4.25 * zoom}in ${6.25 * zoom}in;margin:0}` });
     const fonts = await page.evaluate(async () => {
       const faces = ['400 12px Montserrat', '700 12px Montserrat', '800 12px Montserrat', '400 12px Inter', '500 12px Inter', '600 12px Inter', '700 12px Inter'];
       await Promise.all(faces.map(f => document.fonts.load(f)));
@@ -41,19 +47,20 @@ async function main() {
     return page;
   };
 
-  // RGB PDF, vector, both sheets: page 1 outside, page 2 inside. prepress.py turns it into the upload files.
-  const printPage = await open('print', 1);
-  await printPage.pdf({ path: path.join(OUT, 'sleeve.rgb.pdf'), width: '4.25in', height: '6.25in', printBackground: true, preferCSSPageSize: true });
+  // RGB PDF, vector, both sheets at ZOOM times size: page 1 outside, page 2 inside. prepress.py turns it into the upload files.
+  const printPage = await open('print');
+  await printPage.pdf({ path: path.join(OUT, 'sleeve.rgb.pdf'), width: `${4.25 * ZOOM}in`, height: `${6.25 * ZOOM}in`, printBackground: true, preferCSSPageSize: true });
   await printPage.close();
 
   // The card slits cut through the back cover, and the card's corners poke through them there.
   // Stop if the back's label or wordmark comes within 0.12 in of a slit or a corner.
-  const outsidePage = await open('outside', 1);
-  const clearance = await outsidePage.evaluate(() => {
+  const outsidePage = await open('outside');
+  const clearance = await outsidePage.evaluate(zoom => {
+    const inch = 96 * zoom;
     const sheet = document.querySelector('[data-sheet="outside"]').getBoundingClientRect();
     const rects = ['.back .label', '.back .wordmark'].map(sel => {
-      const r = document.querySelector(sel).getBoundingClientRect(), pad = 1;  // the label's 0.75 pt ring
-      return [(r.left - pad - sheet.left) / 96, (r.top - pad - sheet.top) / 96, (r.right + pad - sheet.left) / 96, (r.bottom + pad - sheet.top) / 96];
+      const r = document.querySelector(sel).getBoundingClientRect(), pad = zoom;  // the label's 0.75 pt ring
+      return [(r.left - pad - sheet.left) / inch, (r.top - pad - sheet.top) / inch, (r.right + pad - sheet.left) / inch, (r.bottom + pad - sheet.top) / inch];
     });
     const polys = slitGeometry(true).flatMap(s => [s.band, s.tip]);
     const segDist = (p, a, b) => {
@@ -77,14 +84,13 @@ async function main() {
       }
     }
     return min;
-  });
+  }, ZOOM);
   await outsidePage.close();
   if (clearance < 0.12) throw new Error(`The back cover's label comes within ${clearance.toFixed(3)} in of a card slit or corner (needs 0.12 in).`);
   console.log(`Back cover clears the card slits and corners by ${clearance.toFixed(2)} in.`);
 
   // Proof sheet.
-  const proof = await open('proof', 2);
-  await proof.setViewportSize({ width: 1500, height: 900 });
+  const proof = await open('proof', { scale: 2 / ZOOM, width: 1500, height: 900 });
   await proof.screenshot({ path: path.join(OUT, 'moretag-sleeve-proof.png'), fullPage: true });
   await proof.close();
   await browser.close();
