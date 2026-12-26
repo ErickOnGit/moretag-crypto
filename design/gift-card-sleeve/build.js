@@ -3,16 +3,18 @@
 //   node build.js
 //
 // Writes to ./out:
-//   moretag-sleeve-print.pdf      2 pages (outside, inside), 4.25 x 6.25 in with bleed: upload this
-//   moretag-sleeve-outside.png    300 dpi, for printers that want images
-//   moretag-sleeve-inside.png     300 dpi
+//   moretag-sleeve-outside.pdf    upload to UPrinting's "Outside Artwork"  (CMYK, text outlined, 4.25 x 6.25 in with bleed)
+//   moretag-sleeve-inside.pdf     upload to "Inside Artwork"
 //   moretag-sleeve-proof.png      annotated preview with trim, fold and safe lines (not for print)
 //
-// Needs Playwright with Chromium, and internet access for the Google Fonts (Montserrat and Inter).
+// Chromium draws the artwork as an RGB PDF (out/sleeve.rgb.pdf); prepress.py then makes the CMYK files from it.
+// Needs Playwright with Chromium, internet access for the Google Fonts (Montserrat and Inter),
+// and for prepress.py, Ghostscript and the pypdf Python package.
 
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
 
 const OUT = path.join(__dirname, 'out');
 fs.mkdirSync(OUT, { recursive: true });
@@ -39,17 +41,46 @@ async function main() {
     return page;
   };
 
-  // Print PDF: vector, fonts embedded, both sheets.
+  // RGB PDF, vector, both sheets: page 1 outside, page 2 inside. prepress.py turns it into the upload files.
   const printPage = await open('print', 1);
-  await printPage.pdf({ path: path.join(OUT, 'moretag-sleeve-print.pdf'), width: '4.25in', height: '6.25in', printBackground: true, preferCSSPageSize: true });
+  await printPage.pdf({ path: path.join(OUT, 'sleeve.rgb.pdf'), width: '4.25in', height: '6.25in', printBackground: true, preferCSSPageSize: true });
   await printPage.close();
 
-  // 300 dpi images of each side: 4.25 x 6.25 in = 1275 x 1875 px.
-  for (const side of ['outside', 'inside']) {
-    const page = await open(side, 300 / 96);
-    await page.screenshot({ path: path.join(OUT, `moretag-sleeve-${side}.png`), clip: { x: 0, y: 0, width: 408, height: 600 } });
-    await page.close();
-  }
+  // The card slits cut through the back cover, and the card's corners poke through them there.
+  // Stop if the back's label or wordmark comes within 0.12 in of a slit or a corner.
+  const outsidePage = await open('outside', 1);
+  const clearance = await outsidePage.evaluate(() => {
+    const sheet = document.querySelector('[data-sheet="outside"]').getBoundingClientRect();
+    const rects = ['.back .label', '.back .wordmark'].map(sel => {
+      const r = document.querySelector(sel).getBoundingClientRect(), pad = 1;  // the label's 0.75 pt ring
+      return [(r.left - pad - sheet.left) / 96, (r.top - pad - sheet.top) / 96, (r.right + pad - sheet.left) / 96, (r.bottom + pad - sheet.top) / 96];
+    });
+    const polys = slitGeometry(true).flatMap(s => [s.band, s.tip]);
+    const segDist = (p, a, b) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+      return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+    };
+    const inPoly = (p, poly) => poly.reduce((inside, a, i) => {
+      const b = poly[(i + 1) % poly.length];
+      return ((a[1] > p[1]) !== (b[1] > p[1])) && p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]) ? !inside : inside;
+    }, false);
+    const polyDist = (p, poly) => inPoly(p, poly) ? 0 : Math.min(...poly.map((a, i) => segDist(p, a, poly[(i + 1) % poly.length])));
+    const inRect = (p, [x0, y0, x1, y1]) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1;
+    let min = Infinity;
+    for (const [x0, y0, x1, y1] of rects) {
+      const edge = [];
+      for (let t = 0; t <= 1; t += 0.002) edge.push([x0 + t * (x1 - x0), y0], [x0 + t * (x1 - x0), y1], [x0, y0 + t * (y1 - y0)], [x1, y0 + t * (y1 - y0)]);
+      for (const poly of polys) {
+        if (poly.some(p => inRect(p, [x0, y0, x1, y1]))) return 0;
+        for (const p of edge) min = Math.min(min, polyDist(p, poly));
+      }
+    }
+    return min;
+  });
+  await outsidePage.close();
+  if (clearance < 0.12) throw new Error(`The back cover's label comes within ${clearance.toFixed(3)} in of a card slit or corner (needs 0.12 in).`);
+  console.log(`Back cover clears the card slits and corners by ${clearance.toFixed(2)} in.`);
 
   // Proof sheet.
   const proof = await open('proof', 2);
@@ -58,7 +89,8 @@ async function main() {
   await proof.close();
   await browser.close();
 
-  console.log('Wrote', fs.readdirSync(OUT).filter(f => !f.endsWith('.html')).join(', '));
+  execFileSync('python3', [path.join(__dirname, 'prepress.py')], { stdio: 'inherit' });
+  console.log('Wrote', ['moretag-sleeve-outside.pdf', 'moretag-sleeve-inside.pdf', 'moretag-sleeve-proof.png'].join(', '));
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

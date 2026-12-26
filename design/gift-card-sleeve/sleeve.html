@@ -48,7 +48,7 @@ h1,h2,p,ul{margin:0;padding:0}
 .live{position:absolute;left:var(--edge);right:var(--edge)}
 .fold-top .live{top:var(--safe);bottom:var(--edge)}
 .fold-bottom .live{top:var(--edge);bottom:var(--safe)}
-/* The back is printed upside down on the flat sheet, so it reads upright when the closed holder is turned over. */
+/* The front cover is printed upside down on the flat sheet: UPrinting's template puts its top edge at the fold. */
 .upside-down{transform:rotate(180deg)}
 
 /* Ring art, drawn in hundredths of an inch across the whole panel (bleed included). */
@@ -73,15 +73,18 @@ h1,h2,p,ul{margin:0;padding:0}
 .front .big{position:absolute;height:1.15in;width:auto;left:2.3in;top:calc(1.5in - 0.575in)}
 
 /* Back cover */
-.back .live{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2in}
-.label{width:2.55in;padding:0.16in 0.2in 0.17in;border-radius:0.12in;background:var(--white);position:relative;box-shadow:0 0 0 0.75pt rgba(255,107,53,.35)}
-.label::after{content:"";position:absolute;inset:0.05in;border:0.75pt dashed rgba(34,23,15,.28);border-radius:0.085in;pointer-events:none}
+/* The slits cut through the back cover near its top-right and bottom-left corners, and the card's corners poke through
+   them, so the label is kept narrow and a little low. build.js checks the clearance. */
+.back .live{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2in;padding-top:0.36in}
+.label{width:2.3in;padding:0.16in 0.2in 0.17in;border-radius:0.12in;background:var(--white);position:relative;box-shadow:0 0 0 0.75pt #ffc1a3}  /* solid colours only in the artwork: no transparency for the printer to flatten */
+.label::after{content:"";position:absolute;inset:0.05in;border:0.75pt dashed #c1bdb8;border-radius:0.085in;pointer-events:none}
 .label .eyebrow{margin-bottom:0.1in}
 .label ul{list-style:none;display:flex;flex-direction:column;gap:0.085in}
 .label li{display:flex;align-items:center;gap:0.1in;font-size:9.5pt;font-weight:600}
 .box{width:0.2in;height:0.2in;border:1.1pt solid var(--ink);border-radius:0.03in;background:#ffffff;flex-shrink:0}
 .dot{width:0.16in;height:0.16in;border-radius:50%;flex-shrink:0;position:relative;overflow:hidden}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 0.6pt rgba(34,23,15,.25)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 0.6pt #c9b8a8}
+.dot.espresso::after{display:none}
 /* Half orange, half cream. Drawn with a box, not a gradient, so the PDF keeps it as vector art. */
 .dot.soda{background:var(--cream)}
 .dot.soda::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:var(--orange)}
@@ -128,7 +131,9 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
 .crop > .panel{left:-0.125in;top:0}
 .crop.open > .sheet{position:absolute;left:-0.125in;top:-0.125in}
 .crop.open::after{content:"";position:absolute;left:0;right:0;top:3in;height:0.18in;background:linear-gradient(180deg,rgba(34,23,15,.08),rgba(34,23,15,0));pointer-events:none}
-.card-in{position:absolute;left:0.3125in;top:3.4375in;width:3.375in;height:2.125in;border-radius:0.125in;box-shadow:0 2px 6px rgba(34,23,15,.18),0 0 0 0.5px rgba(34,23,15,.12);background:center/cover no-repeat}
+.card-in{position:absolute;inset:0;border-radius:0.125in;background:center/cover no-repeat}
+.dies{position:absolute;left:0;top:0;width:4.25in;height:6.25in;pointer-events:none;overflow:visible}
+.card-in-wrap{position:absolute;left:0.3125in;top:3.4375in;width:3.375in;height:2.125in;filter:drop-shadow(0 1.5px 2.5px rgba(34,23,15,.22))}
 .legend{display:flex;gap:0.25in;font-size:7.5pt;color:var(--soft);margin-top:0.05in}
 .legend i{display:inline-block;width:0.3in;height:0;vertical-align:middle;margin-right:0.06in}
 </style>
@@ -152,22 +157,10 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
   </defs>
 </svg>
 
-<!-- OUTSIDE: back cover on top (upside down), front cover below the fold -->
+<!-- OUTSIDE, as in UPrinting's template: front cover on top, printed upside down because its top edge is at the fold;
+     back cover below the fold, upright. The card slits cut through the back cover (mirrored top right and bottom left). -->
 <div class="sheet" data-sheet="outside">
-  <section class="panel top back upside-down fold-top">
-    <div class="live">
-      <div class="label">
-        <div class="eyebrow">The flavor inside</div>
-        <ul>
-          <li><span class="box"></span><span class="dot soda"></span>Orange Cream Soda</li>
-          <li><span class="box"></span><span class="dot espresso"></span>Espresso</li>
-          <li><span class="box"></span><span class="dot strawberry"></span>Strawberry</li>
-        </ul>
-      </div>
-      <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>
-    </div>
-  </section>
-  <section class="panel bottom front fold-top">
+  <section class="panel top front upside-down fold-top">
     <!-- The mark's tap waves keep spreading out past the right edge. -->
     <svg class="rings" data-waves="231.5 150" viewBox="0 0 425 312.5"></svg>
     <svg class="mark big" viewBox="0 0 190 296" aria-hidden="true"><use href="#mt-mark" width="190" height="296"/></svg>
@@ -178,6 +171,19 @@ body.proof{background:#ece6df;padding:0.35in;font-family:Inter,system-ui,sans-se
         <div class="rule"></div>
         <p>Your moreTag is inside.</p>
       </div>
+    </div>
+  </section>
+  <section class="panel bottom back fold-top">
+    <div class="live">
+      <div class="label">
+        <div class="eyebrow">The flavor inside</div>
+        <ul>
+          <li><span class="box"></span><span class="dot soda"></span>Orange Cream Soda</li>
+          <li><span class="box"></span><span class="dot espresso"></span>Espresso</li>
+          <li><span class="box"></span><span class="dot strawberry"></span>Strawberry</li>
+        </ul>
+      </div>
+      <div class="wordmark" aria-label="moreTag"><span class="more">MORE</span><span class="tag">TAG</span><svg class="mark" viewBox="0 0 190 296"><use href="#mt-mark" width="190" height="296"/></svg></div>
     </div>
   </section>
 </div>
@@ -247,6 +253,25 @@ document.querySelectorAll('.liner').forEach(svg => {
 const liner = new URLSearchParams(location.search).get('liner');
 if (liner) document.querySelector('.ibottom').dataset.liner = liner;
 
+// UPrinting's die cut, measured from their template at 300 dpi: two diagonal slits hold the card by opposite corners.
+// Sheet inches with bleed, inside view; the back cover sees them mirrored left to right. Each band is the slit as the
+// template draws it, about 0.19 in wide; the card's corner tucks through it.
+const CARD = { x: 0.4375, y: 3.5625, w: 3.375, h: 2.125 };
+const SLITS = [
+  { band: [[0.960, 3.527], [1.150, 3.527], [0.403, 4.273], [0.403, 4.083]], corner: [CARD.x, CARD.y] },
+  { band: [[3.290, 5.723], [3.100, 5.723], [3.847, 4.977], [3.847, 5.167]], corner: [CARD.x + CARD.w, CARD.y + CARD.h] },
+];
+// For each slit: its band, its cut line (the band's middle), and the triangle of card corner tucked through it.
+window.slitGeometry = mirror => SLITS.map(({ band, corner }) => {
+  const m = p => mirror ? [4.25 - p[0], p[1]] : p;
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const p = mid(band[0], band[1]), q = mid(band[2], band[3]), [cx, cy] = corner;
+  const onTopOrBottom = [p[0] + (cy - p[1]) * (q[0] - p[0]) / (q[1] - p[1]), cy];
+  const onSide = [cx, p[1] + (cx - p[0]) * (q[1] - p[1]) / (q[0] - p[0])];
+  return { band: band.map(m), cut: [p, q].map(m), tip: [corner, onTopOrBottom, onSide].map(m) };
+});
+const pts = ps => ps.map(p => p.map(v => v.toFixed(3)).join(',')).join(' ');
+
 // ?mode=print (default): both sheets, one per page. ?mode=outside / ?mode=inside: one sheet. ?mode=proof: annotated preview.
 (function(){
   const mode = new URLSearchParams(location.search).get('mode') || 'print';
@@ -259,24 +284,53 @@ if (liner) document.querySelector('.ibottom').dataset.liner = liner;
   document.body.classList.add('proof');
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const item = (node, cap, note) => { const w = el('div', 'proof-item'); w.append(el('div', 'proof-cap', cap + (note ? '<small>' + note + '</small>' : '')), node); return w; };
-  const withGuides = sheet => { const s = sheet.cloneNode(true); s.append(el('div', 'guides', '<div class="trim"></div><div class="fold"></div><div class="safe a"></div><div class="safe b"></div>')); return s; };
+  // Die-cut overlays, all drawn in sheet inches. Never part of the print files.
+  const dies = (mirror, body) => `<svg class="dies" viewBox="0 0 4.25 6.25">${body(slitGeometry(mirror), mirror)}</svg>`;
+  const dieGuide = (g, mirror) => {
+    const x = mirror ? 4.25 - CARD.x - CARD.w : CARD.x;
+    return `<rect x="${x}" y="${CARD.y}" width="${CARD.w}" height="${CARD.h}" rx="0.125" fill="none" stroke="#f1a7a7" stroke-width="0.01" stroke-dasharray="0.04 0.03"/>` +
+      g.map(s => `<polygon points="${pts(s.band)}" fill="rgba(31,79,160,.12)" stroke="#1f4fa0" stroke-width="0.012"/>`).join('');
+  };
+  const cutLines = g => g.map(s => `<polyline points="${pts(s.cut)}" fill="none" stroke="#b98a6c" stroke-width="0.012" stroke-linecap="round"/>`).join('');
+  const withGuides = (sheet, mirror) => {
+    const s = sheet.cloneNode(true);
+    s.append(el('div', 'guides', '<div class="trim"></div><div class="fold"></div><div class="safe a"></div><div class="safe b"></div>' + dies(mirror, dieGuide)));
+    return s;
+  };
+  // The back with a card in: its corners show through the slits (mirrored), drawn in the card's cream.
+  const backClosed = () => {
+    const c = closed(outside.querySelector('.back'));
+    const o = el('div'); o.style.cssText = 'position:absolute;left:-0.125in;top:-3.125in';
+    o.innerHTML = dies(true, g => g.map(s => `<polygon points="${pts(s.tip)}" fill="#ffefde" stroke="#b98a6c" stroke-width="0.008" stroke-linejoin="round"/>`).join('') + cutLines(g));
+    c.append(o);
+    return c;
+  };
   const closed = panel => { const c = el('div', 'crop closed'); const p = panel.cloneNode(true); p.classList.remove('upside-down', 'top', 'bottom'); c.append(p); return c; };
 
   const head = el('div', 'proof-head', '<h1>moreTag card holder</h1><p>UPrinting gift card holder, 4 × 6 in flat, folds to 4 × 3 in. One sleeve for all three cards: mark the flavor box on the back while packing.</p>');
   const row1 = el('div', 'proof-row');
   row1.append(
     item(closed(outside.querySelector('.front')), 'Front, closed', 'What the recipient sees first.'),
-    item(closed(outside.querySelector('.back')), 'Back, closed', 'Turned over. X one box with a fine permanent marker.')
+    item(backClosed(), 'Back, closed', 'Turned over. X one box with a fine permanent marker. The card\'s corners poke through the slits.')
   );
   const open = el('div', 'crop open');
-  const card = el('div', 'card-in'); card.style.backgroundImage = 'url({{CARD_IMG}})';
-  open.append(inside.cloneNode(true), card);
+  // The card in its slits: the two corners tucked through them are hidden under the paper.
+  const g = slitGeometry(false);
+  const local = ([x, y]) => `${((x - CARD.x) / CARD.w * 100).toFixed(2)}% ${((y - CARD.y) / CARD.h * 100).toFixed(2)}%`;
+  const [tl, br] = g.map(s => s.tip);
+  const wrap = el('div', 'card-in-wrap'), card = el('div', 'card-in');
+  card.style.backgroundImage = 'url({{CARD_IMG}})';
+  card.style.clipPath = `polygon(${[tl[1], [CARD.x + CARD.w, CARD.y], br[2], br[1], [CARD.x, CARD.y + CARD.h], tl[2]].map(local).join(',')})`;
+  wrap.append(card);
+  const cuts = el('div'); cuts.style.cssText = 'position:absolute;left:-0.125in;top:-0.125in';
+  cuts.innerHTML = dies(false, cutLines);
+  open.append(inside.cloneNode(true), wrap, cuts);
   const row2 = el('div', 'proof-row');
-  const legend = el('div', 'legend', '<span><i style="border-top:1px solid #00a3ff"></i>Trim</span><span><i style="border-top:1px dashed #00a3ff"></i>Fold</span><span><i style="border-top:1px dotted #e0399a"></i>Safe area</span><span>Outside the trim line is bleed</span>');
+  const legend = el('div', 'legend', '<span><i style="border-top:1px solid #00a3ff"></i>Trim</span><span><i style="border-top:1px dashed #00a3ff"></i>Fold</span><span><i style="border-top:1px dotted #e0399a"></i>Safe area</span><span><i style="border-top:1.5px solid #1f4fa0"></i>Card slits (die cut)</span><span>Outside the trim line is bleed</span>');
   row2.append(
     item(open, 'Opened, with an Orange Cream Soda card', 'The card is where they start: tap it, or scan its code.'),
-    item(withGuides(outside), 'Print file, outside', 'The back is upside down on purpose.'),
-    item(withGuides(inside), 'Print file, inside', 'Top half backs the front cover.')
+    item(withGuides(outside, true), 'Print file, outside', 'Front on top, upside down on purpose: UPrinting\'s template puts its top edge at the fold.'),
+    item(withGuides(inside, false), 'Print file, inside', 'Top half backs the front cover. The slits hold the card by two corners.')
   );
   outside.remove(); inside.remove();
   document.body.append(head, row1, row2, legend);
